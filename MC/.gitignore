@@ -1,0 +1,12 @@
+build/
+.qtcreator/
+*.pro.user*
+*.user
+*.o
+*.obj
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+.qmake.stash
+__pycache__/

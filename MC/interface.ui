@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>Interface</class>
+  <widget class="QMainWindow" name="Interface">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1100</width>
+        <height>740</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>800</width>
+        <height>560</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>Таймер выступлений</string>
+    </property>
+    <property name="styleSheet">
+      <string>QMainWindow, QWidget#centralwidget { background: white; }
+QWidget { color: #273b46; }
+QPushButton, QToolButton { padding: 9px 13px; border: 1px solid #e1e7eb; border-radius: 5px; background: #fff; }
+QPushButton:hover, QToolButton:hover { background: #f3f6f7; }
+QPushButton:disabled { color: #b6bec3; }
+QPushButton#StartPause { background: #273b46; color: white; padding: 10px 24px; }
+QComboBox, QSpinBox { border: 1px solid #e1e7eb; border-radius: 4px; padding: 6px; background: white; }
+QLabel#AppTitle { font-size: 16px; font-weight: 600; }
+QLabel#TimerStatus { color: #89979f; }
+QLabel#RX, QLabel#TX { color: #a0aab0; font-size: 11px; }
+QProgressBar { border: none; background: #f0f3f4; }
+QProgressBar::chunk { background: #397e94; }
+QStatusBar { color: #8b969d; }
+</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="MainLayout">
+        <property name="spacing">
+          <number>18</number>
+        </property>
+        <property name="leftMargin">
+          <number>28</number>
+        </property>
+        <property name="rightMargin">
+          <number>28</number>
+        </property>
+        <property name="topMargin">
+          <number>24</number>
+        </property>
+        <item>
+          <layout class="QHBoxLayout" name="HeaderLayout">
+            <item>
+              <widget class="QLabel" name="AppTitle">
+                <property name="text">
+                  <string>ИШИТР / ТПУ · Таймер выступлений</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <spacer name="HeaderSpacer">
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                  <size>
+                    <width>20</width>
+                    <height>20</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QToolButton" name="Fullscreen">
+                <property name="text">
+                  <string>Экран для зала · F11</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </item>
+        <item>
+          <widget class="QWidget" name="ComPanel">
+            <layout class="QHBoxLayout" name="ComLayout">
+              <property name="leftMargin">
+                <number>0</number>
+              </property>
+              <property name="rightMargin">
+                <number>0</number>
+              </property>
+              <item>
+                <widget class="QLabel" name="PortLabel">
+                  <property name="text">
+                    <string>Порт</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QComboBox" name="COM">
+                  <property name="minimumSize">
+                    <size>
+                      <width>150</width>
+                      <height>0</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="COM_Refresh">
+                  <property name="text">
+                    <string>Обновить</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="Auto_select">
+                  <property name="text">
+                    <string>Авто</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="COMbut">
+                  <property name="text">
+                    <string>Подключить</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QComboBox" name="Bitrate" />
+              </item>
+              <item>
+                <widget class="QLabel" name="FormatLabel">
+                  <property name="text">
+                    <string>8N1</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <spacer name="ComSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint">
+                    <size>
+                      <width>20</width>
+                      <height>20</height>
+                    </size>
+                  </property>
+                </spacer>
+              </item>
+              <item>
+                <widget class="QCheckBox" name="Logs">
+                  <property name="text">
+                    <string>Журнал</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="Open_Logs">
+                  <property name="text">
+                    <string>Открыть журнал</string>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QWidget" name="TimerStage">
+            <layout class="QVBoxLayout" name="StageLayout">
+              <item>
+                <spacer name="TopSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint">
+                    <size>
+                      <width>20</width>
+                      <height>20</height>
+                    </size>
+                  </property>
+                </spacer>
+              </item>
+              <item>
+                <widget class="QLabel" name="TimerStatus">
+                  <property name="text">
+                    <string>Ожидание</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="TimerDisplay">
+                  <property name="text">
+                    <string>00:00</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>0</width>
+                      <height>180</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QProgressBar" name="Progress">
+                  <property name="maximum">
+                    <number>1000</number>
+                  </property>
+                  <property name="value">
+                    <number>0</number>
+                  </property>
+                  <property name="textVisible">
+                    <bool>false</bool>
+                  </property>
+                  <property name="maximumSize">
+                    <size>
+                      <width>16777215</width>
+                      <height>3</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <spacer name="BottomSpacer">
+                  <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint">
+                    <size>
+                      <width>20</width>
+                      <height>20</height>
+                    </size>
+                  </property>
+                </spacer>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QWidget" name="Controls">
+            <layout class="QHBoxLayout" name="ControlsLayout">
+              <item>
+                <spacer name="ControlsStart">
+                  <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint">
+                    <size>
+                      <width>20</width>
+                      <height>20</height>
+                    </size>
+                  </property>
+                </spacer>
+              </item>
+              <item>
+                <widget class="QLabel" name="DurationLabel">
+                  <property name="text">
+                    <string>Длительность</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QSpinBox" name="Minutes">
+                  <property name="maximum">
+                    <number>1440</number>
+                  </property>
+                  <property name="value">
+                    <number>15</number>
+                  </property>
+                  <property name="suffix">
+                    <string> мин</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QSpinBox" name="Seconds">
+                  <property name="maximum">
+                    <number>59</number>
+                  </property>
+                  <property name="suffix">
+                    <string> сек</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="SetDuration">
+                  <property name="text">
+                    <string>Задать</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="StartPause">
+                  <property name="text">
+                    <string>Начать</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="Extend">
+                  <property name="text">
+                    <string>+1 минута</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="Reset">
+                  <property name="text">
+                    <string>Сбросить</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QCheckBox" name="Sound">
+                  <property name="text">
+                    <string>Звук</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <spacer name="ControlsEnd">
+                  <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint">
+                    <size>
+                      <width>20</width>
+                      <height>20</height>
+                    </size>
+                  </property>
+                </spacer>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QWidget" name="Diagnostics">
+            <layout class="QHBoxLayout" name="DiagnosticsLayout">
+              <item>
+                <widget class="QLabel" name="RX">
+                  <property name="text">
+                    <string>RX: —</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="TX">
+                  <property name="text">
+                    <string>TX: —</string>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QStatusBar" name="statusbar">
+      <widget class="QLabel" name="Connection">
+        <property name="text">
+          <string>COM отключён</string>
+        </property>
+      </widget>
+      <widget class="QLabel" name="version">
+        <property name="text">
+          <string>UART 9600 8N1</string>
+        </property>
+      </widget>
+    </widget>
+  </widget>
+  <resources />
+  <connections />
+</ui>
